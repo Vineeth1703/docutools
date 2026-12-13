@@ -1,5 +1,6 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://docutools.pages.dev"
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://docutools.vineethkumar1703-354.workers.dev"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "DocuTools";
