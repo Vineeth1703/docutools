@@ -1,0 +1,422 @@
+import type {
+  FaqItem,
+  ToolCategoryDefinition,
+  ToolDefinition,
+  WhyFeatureItem,
+} from "@/types/tool";
+
+export const TOOL_CATEGORIES: ToolCategoryDefinition[] = [
+  {
+    id: "organize",
+    label: "Organize PDF",
+    description: "Combine, split, rotate, remove, or rearrange pages in seconds.",
+  },
+  {
+    id: "optimize",
+    label: "Optimize PDF",
+    description: "Reduce file sizes and extract embedded assets cleanly.",
+  },
+  {
+    id: "convert",
+    label: "Convert PDF",
+    description: "Convert between PDF, images, text, HTML, and office documents.",
+  },
+  {
+    id: "edit",
+    label: "Edit PDF",
+    description: "Stamp watermarks, page numbers, headers, signatures, and metadata.",
+  },
+  {
+    id: "secure",
+    label: "Secure PDF",
+    description: "Protect, unlock authorized files, and run browser-based OCR.",
+  },
+  {
+    id: "image",
+    label: "Image Tools",
+    description: "Convert JPG, PNG, and WebP images or bundle them into PDFs.",
+  },
+];
+
+export const TOOLS: ToolDefinition[] = [
+  // Popular & Organize PDF
+  {
+    id: "merge-pdf",
+    name: "Merge PDF",
+    slug: "merge-pdf",
+    description: "Combine multiple PDFs in the exact order you want directly in your browser.",
+    category: "organize",
+    icon: "combine",
+    accentColor: "bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400",
+    popular: true,
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "split-pdf",
+    name: "Split PDF",
+    slug: "split-pdf",
+    description: "Extract individual pages or split a PDF into separate documents by range.",
+    category: "organize",
+    icon: "scissors",
+    accentColor: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400",
+    popular: true,
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "rotate-pdf",
+    name: "Rotate PDF",
+    slug: "rotate-pdf",
+    description: "Fix sideways or upside-down pages across an entire file or selected pages.",
+    category: "organize",
+    icon: "rotate-cw",
+    accentColor: "bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "delete-pdf-pages",
+    name: "Delete PDF Pages",
+    slug: "delete-pdf-pages",
+    description: "Preview page thumbnails, pick unwanted pages, and save a clean PDF.",
+    category: "organize",
+    icon: "trash-2",
+    accentColor: "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "reorder-pdf-pages",
+    name: "Reorder PDF Pages",
+    slug: "reorder-pdf-pages",
+    description: "Drag and drop page thumbnails to arrange your PDF in a new sequence.",
+    category: "organize",
+    icon: "arrow-up-down",
+    accentColor: "bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400",
+    acceptedFormats: [".pdf"],
+  },
+
+  // Optimize PDF
+  {
+    id: "compress-pdf",
+    name: "Compress PDF",
+    slug: "compress-pdf",
+    description: "Optimize supported PDF streams and images while comparing before-and-after sizes.",
+    category: "optimize",
+    icon: "minimize-2",
+    accentColor: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400",
+    popular: true,
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "extract-images",
+    name: "Extract Images from PDF",
+    slug: "extract-images",
+    description: "Inspect and export embedded raster images stored inside PDF documents.",
+    category: "optimize",
+    icon: "file-image",
+    accentColor: "bg-teal-50 text-teal-600 dark:bg-teal-950/60 dark:text-teal-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "extract-text",
+    name: "Extract Text from PDF",
+    slug: "extract-text",
+    description: "Copy or download clean plain text extracted from selectable PDF pages.",
+    category: "optimize",
+    icon: "file-text",
+    accentColor: "bg-lime-50 text-lime-700 dark:bg-lime-950/60 dark:text-lime-400",
+    acceptedFormats: [".pdf"],
+  },
+
+  // Convert PDF
+  {
+    id: "pdf-to-jpg",
+    name: "PDF to JPG",
+    slug: "pdf-to-jpg",
+    description: "Render each PDF page into crisp JPG images for quick sharing or slides.",
+    category: "convert",
+    icon: "image",
+    accentColor: "bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400",
+    popular: true,
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "jpg-to-pdf",
+    name: "JPG to PDF",
+    slug: "jpg-to-pdf",
+    description: "Turn JPG, JPEG, PNG, or WebP photos into a properly sized PDF document.",
+    category: "convert",
+    icon: "images",
+    accentColor: "bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400",
+    popular: true,
+    acceptedFormats: [".jpg", ".jpeg", ".png", ".webp"],
+  },
+  {
+    id: "pdf-to-word",
+    name: "PDF to Word",
+    slug: "pdf-to-word",
+    description: "Convert PDF text and structure into an editable Word document.",
+    category: "convert",
+    icon: "file-text",
+    accentColor: "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400",
+    popular: true,
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "word-to-pdf",
+    name: "Word to PDF",
+    slug: "word-to-pdf",
+    description: "Convert DOCX documents into consistent, share-ready PDF files.",
+    category: "convert",
+    icon: "file-text",
+    accentColor: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400",
+    acceptedFormats: [".doc", ".docx"],
+  },
+  {
+    id: "excel-to-pdf",
+    name: "Excel to PDF",
+    slug: "excel-to-pdf",
+    description: "Export spreadsheets into clean, print-ready PDF pages.",
+    category: "convert",
+    icon: "file-spreadsheet",
+    accentColor: "bg-green-50 text-green-700 dark:bg-green-950/60 dark:text-green-400",
+    acceptedFormats: [".xls", ".xlsx", ".csv"],
+  },
+  {
+    id: "powerpoint-to-pdf",
+    name: "PowerPoint to PDF",
+    slug: "powerpoint-to-pdf",
+    description: "Turn presentation slides into portable PDF handouts.",
+    category: "convert",
+    icon: "presentation",
+    accentColor: "bg-red-50 text-red-600 dark:bg-red-950/60 dark:text-red-400",
+    acceptedFormats: [".ppt", ".pptx"],
+  },
+  {
+    id: "pdf-to-text",
+    name: "PDF to Text",
+    slug: "pdf-to-text",
+    description: "Convert readable PDF documents into lightweight TXT files.",
+    category: "convert",
+    icon: "file-text",
+    accentColor: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "html-to-pdf",
+    name: "HTML to PDF",
+    slug: "html-to-pdf",
+    description: "Render HTML snippets or pages into formatted PDF documents.",
+    category: "convert",
+    icon: "code",
+    accentColor: "bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400",
+    acceptedFormats: [".html", ".htm"],
+  },
+
+  // Edit PDF
+  {
+    id: "add-watermark",
+    name: "Add Watermark",
+    slug: "add-watermark",
+    description: "Overlay custom text or image watermarks with position and opacity control.",
+    category: "edit",
+    icon: "stamp",
+    accentColor: "bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "add-page-numbers",
+    name: "Add Page Numbers",
+    slug: "add-page-numbers",
+    description: "Insert clean page numbers in your chosen corner, font size, and format.",
+    category: "edit",
+    icon: "hash",
+    accentColor: "bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/60 dark:text-fuchsia-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "headers-footers",
+    name: "Headers & Footers",
+    slug: "headers-footers",
+    description: "Add consistent document titles, dates, or disclaimers across pages.",
+    category: "edit",
+    icon: "panel-top",
+    accentColor: "bg-pink-50 text-pink-600 dark:bg-pink-950/60 dark:text-pink-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "sign-pdf",
+    name: "Sign PDF",
+    slug: "sign-pdf",
+    description: "Draw or upload a visual signature and place it onto any PDF page.",
+    category: "edit",
+    icon: "pen-tool",
+    accentColor: "bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "edit-metadata",
+    name: "Edit PDF Metadata",
+    slug: "edit-metadata",
+    description: "Update title, author, subject, and keywords embedded in a PDF.",
+    category: "edit",
+    icon: "tags",
+    accentColor: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "compare-pdfs",
+    name: "Compare PDFs",
+    slug: "compare-pdfs",
+    description: "Review two PDF documents side by side to spot page and text differences.",
+    category: "edit",
+    icon: "git-compare",
+    accentColor: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400",
+    acceptedFormats: [".pdf"],
+  },
+
+  // Secure PDF
+  {
+    id: "protect-pdf",
+    name: "Protect PDF",
+    slug: "protect-pdf",
+    description: "Encrypt a PDF with a password before sharing sensitive files.",
+    category: "secure",
+    icon: "lock",
+    accentColor: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "unlock-pdf",
+    name: "Unlock PDF",
+    slug: "unlock-pdf",
+    description: "Remove a known password from an authorized PDF you have permission to edit.",
+    category: "secure",
+    icon: "unlock",
+    accentColor: "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "ocr-pdf",
+    name: "OCR PDF",
+    slug: "ocr-pdf",
+    description: "Recognize text inside scanned PDF pages right in your browser with Tesseract.",
+    category: "secure",
+    icon: "scan-text",
+    accentColor: "bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-400",
+    acceptedFormats: [".pdf"],
+  },
+
+  // Image Tools
+  {
+    id: "images-to-pdf",
+    name: "Images to PDF",
+    slug: "images-to-pdf",
+    description: "Combine JPG, PNG, and WebP images with custom page size and orientation.",
+    category: "image",
+    icon: "images",
+    accentColor: "bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400",
+    acceptedFormats: [".jpg", ".jpeg", ".png", ".webp"],
+  },
+  {
+    id: "pdf-to-images",
+    name: "PDF to Images",
+    slug: "pdf-to-images",
+    description: "Export PDF pages as JPG or PNG files individually or in bulk.",
+    category: "image",
+    icon: "image",
+    accentColor: "bg-yellow-50 text-yellow-700 dark:bg-yellow-950/60 dark:text-yellow-400",
+    acceptedFormats: [".pdf"],
+  },
+  {
+    id: "jpg-to-png",
+    name: "JPG to PNG",
+    slug: "jpg-to-png",
+    description: "Convert JPG images to lossless PNG files in your browser via Canvas.",
+    category: "image",
+    icon: "refresh-cw",
+    accentColor: "bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400",
+    acceptedFormats: [".jpg", ".jpeg"],
+  },
+  {
+    id: "png-to-jpg",
+    name: "PNG to JPG",
+    slug: "png-to-jpg",
+    description: "Convert PNG photos to compact JPG files with adjustable quality.",
+    category: "image",
+    icon: "refresh-cw",
+    accentColor: "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400",
+    acceptedFormats: [".png"],
+  },
+  {
+    id: "webp-converter",
+    name: "WebP Converter",
+    slug: "webp-converter",
+    description: "Convert images to or from modern WebP format without uploading them.",
+    category: "image",
+    icon: "file-image",
+    accentColor: "bg-teal-50 text-teal-600 dark:bg-teal-950/60 dark:text-teal-400",
+    acceptedFormats: [".webp", ".jpg", ".jpeg", ".png"],
+  },
+];
+
+export const POPULAR_TOOLS: ToolDefinition[] = TOOLS.filter((tool) => tool.popular);
+
+export const WHY_CHOOSE_FEATURES: WhyFeatureItem[] = [
+  {
+    title: "Free essential tools",
+    description:
+      "Core PDF and image utilities stay free with no watermarks stamped onto your exported documents.",
+    icon: "sparkles",
+  },
+  {
+    title: "Privacy-focused by default",
+    description:
+      "Browser-based tools process files locally on your device without uploading documents to external servers.",
+    icon: "shield-check",
+  },
+  {
+    title: "Easy to use",
+    description:
+      "Drag, drop, adjust clear options, and download your finished document in just a few clicks.",
+    icon: "mouse-pointer-click",
+  },
+  {
+    title: "No installation required",
+    description:
+      "Works right inside modern browsers on Windows, macOS, and Linux without desktop bloat.",
+    icon: "laptop",
+  },
+  {
+    title: "Mobile-friendly layout",
+    description:
+      "Touch-friendly buttons, responsive cards, and clean typography built for phones, tablets, and desktops.",
+    icon: "smartphone",
+  },
+];
+
+export const HOMEPAGE_FAQS: FaqItem[] = [
+  {
+    question: "Are my PDF files uploaded to a server?",
+    answer:
+      "Browser-side tools process your files locally using Web APIs like pdf-lib, PDF.js, and HTML Canvas, so those documents never leave your device. If a future advanced format conversion requires server processing, that tool will clearly tell you before uploading.",
+  },
+  {
+    question: "Do I need to create an account or pay for basic tools?",
+    answer:
+      "No. Essential PDF and image tools work without mandatory registration and never add watermarks to your output files.",
+  },
+  {
+    question: "Why does Compress PDF sometimes reduce file size more on some PDFs than others?",
+    answer:
+      "Compression savings depend on what is inside the PDF. Image-heavy or unoptimized PDFs often shrink noticeably, while already compressed text-only PDFs may see little or no further reduction.",
+  },
+  {
+    question: "Can I use DocuTools on my phone or tablet?",
+    answer:
+      "Yes. Every interface is designed to adapt cleanly to Android phones, iPhones, tablets, and desktop screens without horizontal scrolling.",
+  },
+  {
+    question: "What file types are supported?",
+    answer:
+      "Core tools support standard PDF documents as well as JPG, JPEG, PNG, and WebP images. Additional document formats are handled by dedicated conversion tools.",
+  },
+];

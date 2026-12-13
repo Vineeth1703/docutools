@@ -1,0 +1,34 @@
+{
+  "name": "docutools",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test src/lib/validation/fileValidation.test.ts src/lib/pdf/mergePdf.test.ts src/lib/pdf/splitAndRotate.test.ts src/lib/pdf/compressAndManage.test.ts src/lib/images/imageToPdf.test.ts src/lib/pdf/editAndConvert.test.ts"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.91.0",
+    "mammoth": "^1.13.1",
+    "next": "16.5.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
