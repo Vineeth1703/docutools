@@ -1,8 +1,10 @@
 import { ChevronDown, ChevronRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdSlot } from "@/components/AdSlot";
 import { buildFaqJsonLd, JsonLd } from "@/components/JsonLd";
 import { ToolCard } from "@/components/ToolCard";
+import { ADSENSE_SLOTS } from "@/config/monetization";
 import { TOOLS } from "@/config/tools";
 import type { FaqItem } from "@/types/tool";
 
@@ -85,6 +87,8 @@ export function ToolPageShell({
             </div>
           </section>
         )}
+
+        <AdSlot slotId={ADSENSE_SLOTS.toolBottom} />
 
         {faqs.length > 0 && (
           <section aria-labelledby="tool-faq-heading" className="mt-14">

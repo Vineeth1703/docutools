@@ -8,6 +8,7 @@ const STATIC_INFO_PATHS = [
   "",
   "/about",
   "/contact",
+  "/pricing",
   "/privacy-policy",
   "/terms-of-service",
   "/cookie-policy",

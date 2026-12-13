@@ -4,6 +4,7 @@ import Link from "next/link";
 
 const FOOTER_LINKS = [
   { label: "About", href: "/about" },
+  { label: "Pricing & API", href: "/pricing" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },

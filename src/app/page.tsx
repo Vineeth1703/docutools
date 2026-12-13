@@ -6,10 +6,12 @@ import {
   Smartphone,
   Sparkles,
 } from "lucide-react";
+import { AdSlot } from "@/components/AdSlot";
 import { HeroUploadArea } from "@/components/HeroUploadArea";
 import { buildFaqJsonLd, JsonLd } from "@/components/JsonLd";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolCategoriesSection } from "@/components/ToolCategoriesSection";
+import { ADSENSE_SLOTS } from "@/config/monetization";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/config/site";
 import {
   HOMEPAGE_FAQS,
@@ -139,6 +141,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <AdSlot slotId={ADSENSE_SLOTS.homeBanner} />
 
       {/* FAQ Section */}
       <section
